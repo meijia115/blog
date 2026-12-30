@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+.env
+.env.*
+*.db
+*.sqlite*
+*.zip
+2028blog-flyio-main/
+.DS_Store
+Thumbs.db
