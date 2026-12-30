@@ -40,7 +40,7 @@ export const PageHeader: FC<PageHeaderProps> = ({
       {watermarkBr ? (
         <span class="watermark watermark-br" aria-hidden="true">{watermarkBr}</span>
       ) : null}
-      <header class={isHome ? 'page-header page-header-home' : 'page-header'}>
+      <header class="page-header">
         <div class="page-header-title">
           <h1>{title}</h1>
           {subtitle ? <p>{subtitle}</p> : null}

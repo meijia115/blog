@@ -61,10 +61,6 @@
   margin-bottom: 1.5rem;
 }
 
-.page-header-home {
-  margin-bottom: 2rem;
-}
-
 .page-header-title {
   min-width: 0;
 }
@@ -134,10 +130,10 @@
 }
 
 .page-header-seal .seal-icon.hero-seal-lg {
-  width: 3rem;
-  height: 3rem;
-  border-radius: var(--radius-lg);
-  font-size: 1.05rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
   transform: rotate(12deg);
 }
 

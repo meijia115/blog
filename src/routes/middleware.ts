@@ -105,16 +105,26 @@ export function createEtagMiddleware(): MiddlewareHandler<AppEnv> {
     if (!ct.includes('text/html')) return;
     const body = await c.res.clone().text();
     const etag = `W/"${(await sha256Hex(body)).slice(0, 16)}"`;
+    const isFragment = c.get('isFragment');
     c.res.headers.set('ETag', etag);
     c.res.headers.set('Vary', 'X-Sy-Fragment, Cookie');
+    if (isFragment) {
+      c.res.headers.set('Cache-Control', 'no-cache');
+    }
     if (c.req.header('if-none-match') === etag) {
-      c.res = new Response(null, {
-        status: 304,
-        headers: {
-          ETag: etag,
-          Vary: 'X-Sy-Fragment, Cookie',
-        },
+      const headers = new Headers({
+        ETag: etag,
+        Vary: 'X-Sy-Fragment, Cookie',
       });
+      if (isFragment) {
+        headers.set('Cache-Control', 'no-cache');
+      }
+      c.res.headers.forEach((value, key) => {
+        if (key.toLowerCase().startsWith('x-sy-')) {
+          headers.set(key, value);
+        }
+      });
+      c.res = new Response(null, { status: 304, headers });
     }
   };
 }

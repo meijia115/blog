@@ -39,7 +39,7 @@ const FRONT_PAGES: FrontPageSpec[] = [
     watermarkTl: '惑',
     watermarkBr: '印',
     isHome: true,
-    milestone: 'M2 交付完整首页（农历抬头、题记、最近文字与运行天数）',
+    milestone: 'M2 交付完整首页与最近文字',
     description: '这里将呈现农历干支抬头、朱砂「阅」印、题记与最近发布的岁月日志。',
   },
   {
