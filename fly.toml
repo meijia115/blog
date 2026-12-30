@@ -1,0 +1,36 @@
+# Fly.io 部署配置（新加坡 sin / 256MB / 1GB /data 卷 / 常驻不休眠）
+# 首次部署前请将 app 名称改为你的实际 Fly.io 应用名
+app = 'hono-blog'
+primary_region = 'sin'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[env]
+  NODE_ENV = 'production'
+  PORT = '3000'
+  DB_PATH = '/data/blog.db'
+  UPLOAD_DIR = '/data/uploads'
+
+[[mounts]]
+  source = 'blog_data'
+  destination = '/data'
+  initial_size = '1gb'
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = 'off'
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = '10s'
+    interval = '30s'
+    method = 'GET'
+    timeout = '5s'
+    path = '/healthz'
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '256mb'

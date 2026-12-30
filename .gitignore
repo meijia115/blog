@@ -1,8 +1,11 @@
 node_modules/
 dist/
+public/dist/
 data/
+.local-data/
 .env
 .env.*
+!.env.example
 *.db
 *.sqlite*
 *.zip

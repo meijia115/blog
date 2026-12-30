@@ -1,0 +1,35 @@
+{
+  "name": "hono-blog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "岁月博客 Hono 重构版（Fly.io 专版，业务层 100% 兼容未来 Cloudflare Workers）",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build:client": "node scripts/build-client.mjs",
+    "build:server": "tsc -p tsconfig.build.json",
+    "build": "npm run build:client && npm run build:server",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "check": "node scripts/check-gates.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.2.0",
+    "@hono/zod-validator": "^0.9.3",
+    "better-sqlite3": "^13.2.0",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "lightningcss": "^1.33.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}
