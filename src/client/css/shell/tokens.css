@@ -1,0 +1,33 @@
+/* L1 · 宣纸书斋设计令牌（1:1 对齐原版 assets/css/tokens.css，严禁暗黑模式） */
+:root {
+  --bg-body: #cfc6b5;
+  --paper-color: #f7f1e3;
+  --surface-color: #fdfbf6;
+  --surface-alt: #f9f7f1;
+  --surface-muted: #efe9d8;
+  --spine-color: #2c2a29;
+  --text-main: #2c2c2c;
+  --text-muted: #5d5d5d;
+  --text-hint: #6b655b;
+  --accent-color: #8b3a3a;
+  --accent-hover: #a54444;
+  --accent-dark: #6a1b15;
+  --line-color: #dcd3b2;
+  --state-ok: #4a6b65;
+  --state-warn: #7e5a0c;
+  --state-danger: #c4493c;
+  --seal: #a93226;
+  --seal-return: #bfa57d;
+
+  --font-serif: 'Noto Serif SC Web', 'Songti SC', 'Noto Serif CJK SC', 'LXGW WenKai Screen', 'STSong', 'Source Han Serif SC', serif;
+  --font-calli: 'Ma Shan Zheng', 'Kaiti SC', cursive;
+  --font-hand: 'LXGW WenKai Screen', 'Kaiti SC', 'STKaiti', serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --transition-fast: 0.15s;
+  --transition-base: 0.2s;
+  --reading-size: 17px;
+}

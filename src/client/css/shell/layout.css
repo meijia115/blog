@@ -1,0 +1,274 @@
+/* L1 · 1200px 宣纸书籍版心、纸纹、原版页眉/印章/双水印与移动端自适应 */
+.book-wrap {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.book-shell {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 85vh;
+  background-color: var(--paper-color);
+  box-shadow:
+    0 20px 50px rgba(58, 44, 28, 0.22),
+    inset 15px 0 20px -10px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.tex-paper {
+  background-color: var(--paper-color);
+  background-image: url('/assets/images/paper-grain.png');
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+.book-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 48px;
+  position: relative;
+  overflow-x: clip;
+  background-color: var(--paper-color);
+  background-image: url('/assets/images/paper-grain.png');
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  box-shadow: inset 15px 0 20px -10px rgba(0, 0, 0, 0.1);
+}
+
+.book-main > :not(.watermark) {
+  position: relative;
+  z-index: 1;
+}
+
+.book-main.is-loading {
+  opacity: 0.72;
+  transition: opacity 0.12s ease;
+}
+
+/* 原版右侧左上方页眉（.page-header 1:1 还原） */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  min-height: 4.5rem;
+  border-bottom: 1px solid var(--line-color);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-header-home {
+  margin-bottom: 2rem;
+}
+
+.page-header-title {
+  min-width: 0;
+}
+
+.page-header-title h1,
+.page-header-title h2 {
+  font-family: var(--font-serif);
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.05em;
+  margin: 0 0 0.25rem 0;
+  line-height: 1.25;
+}
+
+.page-header-title p {
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+  color: var(--accent-color);
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+.page-header-seal {
+  text-align: right;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.page-header-seal .seal-bg-text {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 300;
+  color: #cfc6b4;
+  position: absolute;
+  top: -1.5rem;
+  right: 3.1rem;
+  user-select: none;
+  opacity: 0.55;
+  z-index: 0;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.page-header-seal .seal-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--accent-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  opacity: 0.82;
+  z-index: 1;
+  position: relative;
+  mix-blend-mode: multiply;
+  transform: rotate(-6deg);
+}
+
+.page-header-seal .seal-icon.rot-pos {
+  transform: rotate(6deg);
+}
+
+.page-header-seal .seal-icon.hero-seal-lg {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-lg);
+  font-size: 1.05rem;
+  transform: rotate(12deg);
+}
+
+/* 原版对角双水印（Ma Shan Zheng 仅 400 字重，禁止伪加粗） */
+.watermark {
+  position: absolute;
+  font-family: var(--font-calli);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: 8rem;
+  line-height: 1;
+  color: rgba(139, 58, 58, 0.04);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.watermark-tl {
+  top: 40px;
+  left: 60px;
+  transform: rotate(-8deg);
+  font-size: 6rem;
+}
+
+.watermark-br {
+  bottom: 60px;
+  right: 60px;
+  transform: rotate(5deg);
+  font-size: 5rem;
+  color: rgba(44, 42, 41, 0.04);
+}
+
+/* 独立居中纸卡页（/setup、/admin/login） */
+.solo-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px calc(28px + env(safe-area-inset-bottom));
+}
+
+.solo-card {
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--surface-color);
+  background-image: url('/assets/images/paper-grain.png');
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  border: 1px solid var(--line-color);
+  border-top: 4px solid var(--spine-color);
+  box-shadow: 0 18px 42px rgba(44, 42, 41, 0.18);
+  padding: 36px 32px 32px;
+  position: relative;
+}
+
+.solo-seal {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--seal);
+  color: var(--seal);
+  background: rgba(169, 50, 38, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+
+.solo-title {
+  font-family: var(--font-calli);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--text-main);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+
+.solo-subtitle {
+  font-family: var(--font-hand);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.35rem;
+}
+
+@media (max-width: 768px) {
+  .book-wrap {
+    padding: 0;
+  }
+
+  .book-shell {
+    flex-direction: column;
+    min-height: 100vh;
+    box-shadow: none;
+  }
+
+  .book-main {
+    padding: 24px 16px calc(40px + env(safe-area-inset-bottom));
+    box-shadow: none;
+  }
+
+  .page-header-title h1,
+  .page-header-title h2 {
+    font-size: 1.5rem;
+  }
+
+  .page-header-seal .seal-bg-text {
+    font-size: 1.6rem;
+    top: -1rem;
+    right: 2.7rem;
+  }
+
+  .watermark-tl {
+    top: 20px;
+    left: 20px;
+    font-size: 4rem;
+  }
+
+  .watermark-br {
+    bottom: 24px;
+    right: 20px;
+    font-size: 3.5rem;
+  }
+
+  .solo-card {
+    padding: 28px 20px 24px;
+  }
+}

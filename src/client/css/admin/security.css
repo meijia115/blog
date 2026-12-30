@@ -1,0 +1,158 @@
+/* L2 · 后台安全设置、TOTP 2FA 与多端会话管理 */
+.sec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.totp-setup-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px dashed var(--line-color);
+  background: var(--surface-alt);
+}
+
+.totp-qr-frame {
+  flex: 0 0 auto;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--line-color);
+}
+
+.totp-qr-frame img {
+  width: 168px;
+  height: 168px;
+}
+
+.totp-fields {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.code-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--line-color);
+  background: var(--surface-color);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.recovery-box {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px dashed var(--accent-color);
+  background: rgba(139, 58, 58, 0.04);
+}
+
+.recovery-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin-bottom: 10px;
+}
+
+.recovery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.recovery-code {
+  padding: 6px 8px;
+  border: 1px solid var(--line-color);
+  background: var(--surface-color);
+  text-align: center;
+  letter-spacing: 0.06em;
+}
+
+.sec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* 桌面端宣纸表格 */
+.session-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.session-table th,
+.session-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-color);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.session-table th {
+  font-size: 12px;
+  color: var(--text-hint);
+  font-weight: 700;
+  background: var(--surface-alt);
+}
+
+.session-table tr.is-current td {
+  background: rgba(74, 107, 101, 0.06);
+}
+
+.sec-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+/* 移动端切换为宣纸卡片流 */
+@media (max-width: 768px) {
+  .sec-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .session-table thead {
+    display: none;
+  }
+
+  .session-table,
+  .session-table tbody,
+  .session-table tr,
+  .session-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .session-table tr {
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border: 1px solid var(--line-color);
+    background: var(--surface-alt);
+  }
+
+  .session-table td {
+    border: 0;
+    padding: 4px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .session-table td::before {
+    content: attr(data-label);
+    font-size: 12px;
+    color: var(--text-hint);
+    flex: 0 0 auto;
+  }
+}
